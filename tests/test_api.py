@@ -13,8 +13,9 @@ def client(tmp_path, monkeypatch):
 def test_summary_counts_open_findings(client):
     s = client.get("/api/summary").json()
     assert s["snapshot"] == "2026-12-08"
-    assert s["total"] == s["open"] == 6 and s["decided"] == 0
-    assert s["by_status"] == {"red": 2, "yellow": 4}
+    assert s["total"] == s["open"] == 16 and s["decided"] == 0
+    assert s["by_status"] == {"red": 5, "yellow": 10, "green": 1}
+    assert s["by_agent"] == {"M": 6, "D": 10}
 
 
 def test_findings_carry_rule_label_and_id(client):
@@ -36,6 +37,13 @@ def test_installation_record_has_context(client):
     kinds = {r["kind"] for r in rec["related"]}
     assert rec["fields"]["rate_category"] and {"premise", "contract", "partner", "account"} <= kinds
     assert "device" not in kinds  # M1: no meter installed
+
+
+def test_service_order_record_links_its_devices(client):
+    d1 = next(r for r in client.get("/api/findings").json() if r["rule_id"] == "D1")
+    rec = client.get(f"/api/records/service_order/{d1['records']['service_order']}").json()
+    labels = [r["label"] for r in rec["related"]]
+    assert rec["fields"]["type"] == "EXCHANGE" and "serial not in the system" in labels
 
 
 def test_unknown_record_kind_is_404(client):

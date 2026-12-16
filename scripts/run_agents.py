@@ -11,10 +11,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from m2c.agents import master_data  # noqa: E402
+from m2c.agents import device, master_data  # noqa: E402
 from m2c.db import ROOT, connect, snapshot  # noqa: E402
 
-AGENTS = {"Master Data Agent": master_data}
+AGENTS = {"Master Data Agent": master_data, "Device Agent": device}
 MARK = {"red": "RED   ", "yellow": "YELLOW", "grey": "GREY  ", "green": "GREEN "}
 
 

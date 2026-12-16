@@ -11,12 +11,12 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from m2c import decisions, ontology
-from m2c.agents import master_data
+from m2c.agents import device, master_data
 from m2c.db import connect, snapshot
 from m2c.findings import Finding
 
 app = FastAPI(title="FairConsult M2C Agents")
-AGENTS = [master_data]
+AGENTS = [master_data, device]
 
 # record kind -> (table, key column, title)
 RECORDS = {
@@ -122,6 +122,14 @@ def record(kind: str, record_id: str) -> dict:
             related.append({"kind": "partner", "id": bp["bp_id"], "label": bp["name"]})
         bal = con.execute("SELECT ROUND(SUM(open_amount), 2) FROM open_item WHERE ca_id = ?", (record_id,)).fetchone()[0]
         row["open_balance"] = bal or 0.0
+    elif table == "service_order":
+        related.append({"kind": "installation", "id": row["inst_id"], "label": "installation"})
+        for serial in (row["old_serial"], row["new_serial"]):
+            d = con.execute("SELECT device_id FROM device WHERE serial = ?", (serial,)).fetchone() if serial else None
+            if d:
+                related.append({"kind": "device", "id": d["device_id"], "label": f"serial {serial}"})
+            elif serial:
+                related.append({"kind": "device", "id": serial, "label": "serial not in the system"})
     elif table == "device":
         for h in con.execute("SELECT * FROM device_history WHERE device_id = ?", (record_id,)):
             related.append({"kind": "installation", "id": h["inst_id"],

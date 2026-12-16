@@ -19,7 +19,7 @@ export const STATUS = {
   red: { label: "Critical", state: "Negative" },
   yellow: { label: "Review", state: "Critical" },
   grey: { label: "Data missing", state: "None" },
-  green: { label: "OK", state: "Positive" },
+  green: { label: "Note", state: "Information" },
 };
 
 export const KIND_LABEL = {

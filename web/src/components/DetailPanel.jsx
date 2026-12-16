@@ -10,17 +10,20 @@ const FIELDS = {
   contract: ["inst_id", "bp_id", "ca_id", "valid_from", "valid_to"],
   contract_account: ["bp_id", "dunning_proc", "payment_terms", "open_balance", "closed"],
   device: ["serial", "registers", "cert_expiry"],
+  service_order: ["type", "status", "inst_id", "planned_date", "done_date", "old_serial", "new_serial"],
 };
 const TABLE_OF = {
   installation: "installation", premise: "premise", partner: "business_partner", duplicate: "business_partner",
   contract: "contract", account: "contract_account", candidate: "contract_account", device: "device",
+  service_order: "service_order",
 };
 const NICE = {
   rate_category: "Rate category", street: "Street", premise_id: "Premise", city: "City", zip: "ZIP", name: "Name",
   customer_type: "Customer type", tax_id: "Tax ID", protected: "Protected", inst_id: "Installation", bp_id: "Partner",
   ca_id: "Contract account", valid_from: "Valid from", valid_to: "Valid to", dunning_proc: "Dunning procedure",
   payment_terms: "Payment terms", open_balance: "Open balance", closed: "Closed", serial: "Serial number",
-  registers: "Registers", cert_expiry: "Certificate expires",
+  registers: "Registers", cert_expiry: "Certificate expires", type: "Type", status: "Status",
+  planned_date: "Planned", done_date: "Done", old_serial: "Old serial", new_serial: "New serial",
 };
 
 function show(key, value) {

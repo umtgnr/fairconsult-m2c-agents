@@ -81,6 +81,14 @@ ile başlayan tarife sınıfında olmalıdır. Kod: `m2c/agents/master_data.py`.
 | D9 Geciken değişim | Açık değişim emri planlanan tarihi geçti ve tesisat tahmini okumayla faturalanıyor | Öneri: öncelik artır |
 | D10 Tekrarlayan değişim | Aynı tesisatta 12 ayda 2 ya da daha fazla değişim | Bulgu: kök neden incelemesi |
 
+Durumlar: D1, D5 ve D6 kırmızıdır (fatura yanlış sayaçla ya da başlangıç/bitiş değeri olmadan
+kesilir); D2, D3, D7, D8, D9 ve D10 sarıdır; D4 yeşil bir nottur (sıçrama cihaz değişimiyle
+açıklanıyor, ekranda "Note"). Bir servis emri, kurulumdan sonraki ilk takılmadan itibaren 30 gün
+içindeki cihaz geçmişi satırıyla eşleştirilir (D1–D3). D4, faturalanan aylık tüketimin önceki
+ayların medyanının en az 2,5 katı olduğu ve aynı ay ya da bir önceki ay içinde cihaz değişimi
+bulunan durumdur; cihaz değişimi olmayan sıçramalar SAP'nin okuma agent'ının alanıdır.
+Kod: `m2c/agents/device.py`.
+
 ### 4.4 Tahsilat Agent'ı (C)
 
 | Kural | Ne zaman çalışır | Sonuç |
@@ -182,3 +190,4 @@ Her kural `m2c:BusinessRule` olarak `m2c:ruleId`, etiket, açıklama ve sahibi a
 | 2026-12-16 | v0.1: Repo açıldı. Blueprint konsept notundan oluşturuldu; ontoloji iskeleti (O1–O5, M1–M6, D1–D10, C1–C13) ve sentetik veri üreticisinin ilk hali eklendi. |
 | 2026-12-16 | Ana Veri Agent'ı (M1–M6) ve bulgu raporu eklendi; ekili 6 ana veri vakasının hepsini kaynak kayıtlarıyla buluyor. Üreticide C13 vakasının sözleşme bitişinden sonraki okumaları kaldırıldı (M2'yi yanlışlıkla tetikliyordu). |
 | 2026-12-16 | Karar (Umut): kendi web ekranımız. Findings ekranı, API ve `Demo-Baslat.bat` eklendi; karar kaydı `data/runtime.db`'de. |
+| 2026-12-16 | Cihaz Agent'ı (D1–D10) eklendi; ekili 10 cihaz vakasının hepsini kaynak kayıtlarıyla buluyor. Ekranda Cihaz Agent'ı canlı; servis emri kayıtları ayrıntı panelinde açılıyor. |
