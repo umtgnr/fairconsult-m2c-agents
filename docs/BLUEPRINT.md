@@ -1,0 +1,163 @@
+# FairConsult M2C Agents — Blueprint
+
+Sürüm 0.1 · 2026-12-16 · Kaynak: "Meter-to-cash için agentic AI: konsept notu"
+
+## 1. Amaç ve kapsam
+
+Meter-to-cash (M2C) sürecini adımlara böler, her adıma bir uzman agent ve hepsinin üstüne bir
+orkestratör koyarız. İlk fazda SAP'nin kendi agent planıyla çakışmayan dört agent vardır:
+**M2C Orkestratör**, **Ana Veri Agent'ı**, **Cihaz Agent'ı** ve **Tahsilat Agent'ı**.
+
+Seçim ölçütleri: işin hacmi, bugün elle harcanan emek, kuralların netliği ve SAP'nin aynı işe agent
+planlayıp planlamadığı.
+
+Kapsam dışı (ilk faz): okuma istisnası, faturalama belgesi, fatura kesme ve tarife agent'ları
+(SAP'nin planında). Saha iş emri planlaması ve ekip ataması da bu projenin kapsamı dışındadır.
+
+## 2. Süreç ve SAP'nin planı
+
+M2C beş adımdır: cihaz yönetimi → sayaç okuma → faturalama → fatura kesme → tahsilat.
+SAP, makul olmayan okuma, faturalama belgesi, takılan fatura belgesi ve tarife için dört agent
+planlıyor (ASUG, 2026). Biz iki ucu (cihaz, tahsilat), bütün adımların altındaki ana veriyi ve
+bunları birleştiren orkestratörü alırız.
+
+## 3. Agent'lar
+
+| Ajan | Kod | Neyi yakalar | Faz |
+|---|---|---|---|
+| M2C Orkestratör | O | Vakayı adımlar boyunca izler; istisnanın kökünü önceki adımda arar; tek öneri üretir | 1 |
+| Ana Veri Agent'ı | M | İş ortağı, tesisat, cihaz, sözleşme zincirindeki kopuklar | 1 |
+| Cihaz Agent'ı | D | İşlenmemiş ya da hatalı sayaç değişimi, eksik okuma, sertifika | 1 |
+| Tahsilat Agent'ı | C | İhtar, ödeme planı, kesme önerisi; eşleşmeyen ödeme; alacak bakiyesi | 1 |
+| Okuma Agent'ı | — | Makul olmayan okuma | 2, SAP'ninki yoksa |
+| Faturalama Agent'ı | — | Faturası kesilemeyen belge | 2, SAP'ninki yoksa |
+
+Her agent bulgu üretir: `rule_id`, durum (yeşil / sarı / kırmızı / gri), metin, girdiler ve kaynak
+kayıt ID'leri. Vakanın durumu en ağır bulgudur (O4).
+
+## 4. İş kuralları
+
+Kural kimlikleri ve eşikler başlangıç önerisidir; pilotta müşteri verisiyle ayarlanır. Eşikler kodda
+parametredir.
+
+### 4.1 Orkestratör (O)
+
+| Kural | Ne zaman çalışır | Sonuç |
+|---|---|---|
+| O1 Kök arama | Bir adımda istisna var | Zincirde geriye bakar: tahsilat → fatura kesme → faturalama → okuma → cihaz → ana veri |
+| O2 Engelleyici bulgu | Önceki adımda açık bir bulgu var | Sonraki adımın önerisi durur; önce kök düzeltilir |
+| O3 Veri eksik | Bir adımın verisi yok ya da geçmiş 3 kayıttan az | Gri "veri eksik"; tahmin yapılmaz |
+| O4 Durum birleştirme | Birden fazla bulgu var | Vakanın durumu en ağır bulgudur |
+| O5 İnsan kararı | Her öneri | Onay, düzenleme ya da ret; karar kaydedilir, SAP'ye yazılmaz |
+
+### 4.2 Ana Veri Agent'ı (M)
+
+| Kural | Ne zaman çalışır | Sonuç |
+|---|---|---|
+| M1 Cihazsız tesisat | Aktif sözleşmesi olan bir tesisatta takılı sayaç yok | Bulgu: faturalanamaz tesisat |
+| M2 Sözleşmesiz tüketim | Sözleşmesi olmayan bir tesisatta okuma ya da tüketim var | Bulgu: faturasız tüketim |
+| M3 Mükerrer iş ortağı | İsim, adres ve kimlik bilgisi çok benzeyen iki iş ortağı | Öneri: birleştirme incelemesi (birleştirmeyi insan yapar) |
+| M4 Adres uyumsuzluğu | Tesisatın adresi bağlı olduğu tesis adresinden farklı | Bulgu: yanlış adres |
+| M5 Tarife sınıfı | Tesisatın tarife sınıfı müşteri tipine uymuyor | Bulgu: yanlış tarife |
+| M6 Eksik hesap ayarı | Cari hesapta ihtar prosedürü ya da ödeme koşulu boş | Bulgu: tahsilat adımları çalışmaz |
+
+### 4.3 Cihaz Agent'ı (D)
+
+| Kural | Ne zaman çalışır | Sonuç |
+|---|---|---|
+| D1 İşlenmemiş değişim | Sayaç değişimi servis emri kapanmış, cihaz geçmişinde değişim yok | Bulgu |
+| D2 Seri numarası | Servis emrindeki seri numarası cihaz kaydındakiyle aynı değil | Bulgu |
+| D3 Tarih | Servis emri ile cihaz geçmişindeki değişim tarihi arasında 1 günden fazla fark | Bulgu |
+| D4 Açıklanan sıçrama | Okumadaki sıçrama aynı dönemdeki bir cihaz değişimiyle çakışıyor | Not |
+| D5 Son okuma eksik | Sökülen sayacın son okuması yok | Bulgu |
+| D6 İlk okuma eksik | Takılan sayacın ilk okuması yok | Bulgu |
+| D7 Numaratör uyumu | Takılan sayacın numaratör yapısı tesisatın tarifesiyle uyuşmuyor | Bulgu |
+| D8 Sertifika süresi | Kalibrasyon sertifikası 90 gün içinde doluyor ya da dolmuş | Öneri: periyodik değişim |
+| D9 Geciken değişim | Açık değişim emri planlanan tarihi geçti ve tesisat tahmini okumayla faturalanıyor | Öneri: öncelik artır |
+| D10 Tekrarlayan değişim | Aynı tesisatta 12 ayda 2 ya da daha fazla değişim | Bulgu: kök neden incelemesi |
+
+### 4.4 Tahsilat Agent'ı (C)
+
+| Kural | Ne zaman çalışır | Sonuç |
+|---|---|---|
+| C1 Sonraki adım | Vadesi geçmiş bakiye ve mevcut ihtar seviyesi | Öneri: ödeme planı, ihtar ya da kesme |
+| C2 Korunan müşteri | Hesapta kesmeyi kısıtlayan bir işaret var | Kesme önerilmez; insana gider |
+| C3 Kesme talebi | Kesme önerisi onaylandı | Kesme servis emri taslağı |
+| C4 Ödeme geldi | Açık kesme talebi varken ödeme kaydedildi | Öneri: iptal ya da yeniden bağlama |
+| C5 Ödeme sözü | Geçerli bir ödeme planı ya da söz var | İhtar ve kesme önerilmez |
+| C6 Açık itiraz | Faturaya müşteri itirazı açık | İtiraz edilen tutar tahsilattan çıkarılır |
+| C7 Şüpheli borç | Borç tahmini okumaya dayalı faturadan ve aynı tesisatta açık bir D ya da M bulgusu var | Kesme önerilmez; önce fatura düzeltilir |
+| C8 Asgari tutar | Vadesi geçmiş tutar eşik altında (öneri: 50 $) | Yalnız hatırlatma |
+| C9 Kesme günü | Kesme günü hafta sonu, tatil öncesi ya da sıcak hava kısıtı | Uygun ilk gün önerilir |
+| C10 Kesme süresi | Onaylı kesme talebi süresinde yapılmadı (öneri: 5 iş günü) | Uyarı |
+| C11 Yeniden bağlama süresi | Ödeme sonrası yeniden bağlama süresinde yapılmadı (öneri: 24 saat) | En yüksek öncelik |
+| C12 Eşleşmeyen ödeme | Gelen ödeme hiçbir cari hesaba eşleşmedi | Aday hesaplar, güven puanıyla |
+| C13 Alacak bakiyesi | Kapanmış bir hesapta alacak bakiyesi var | Öneri: iade, mahsup ya da silme |
+
+C2, C8, C9, C10 ve C11'deki kısıtlar düzenlemeye bağlıdır; müşteri için geçerli olanlar pilotta netleşir.
+
+## 5. Veri modeli
+
+Sentetik veri `scripts/generate_data.py` ile üretilir, `data/m2c.db` (SQLite) dosyasına yazılır.
+Tablo ve alan adları S/4HANA Utilities nesnelerine karşılık gelir; gerçek tablo yapısı pilotta
+doğrulanır.
+
+| Tablo | Karşılığı (örnek) | İçerik |
+|---|---|---|
+| `business_partner` | BUT000 | İsim, adres, kimlik, müşteri tipi, korunan müşteri işareti |
+| `premise` | EVBS | Tesis adresi |
+| `installation` | EANL | Tesis, tarife sınıfı |
+| `contract` | EVER | Tesisat, iş ortağı, cari hesap, başlangıç, bitiş |
+| `device` | EQUI | Seri numarası, numaratör yapısı, sertifika bitişi |
+| `device_history` | EGERH | Tesisat, cihaz, takılma ve sökülme tarihi |
+| `service_order` | Servis emri | Tür (değişim, kesme, yeniden bağlama), tarih, durum, seri numarası |
+| `meter_read` | EABL | Tarih, değer, neden, tahmini mi |
+| `billing_doc` | ERCH | Dönem, tutar, durum, tahmini mi |
+| `contract_account` | FKKVKP | İhtar prosedürü, ödeme koşulu |
+| `open_item` | DFKKOP | Tutar, vade, kalan |
+| `payment` | — | Tutar, tarih, gönderen, eşleşen hesap |
+| `dunning` | FKKMAKO | Seviye, tarih |
+
+Üretici, kuralları tetikleyen kopukları bilerek koyar ve `data/planted_findings.json`'a yazar:
+her kayıt `rule_id` ve kaynak kayıt ID'lerini taşır. Agent testleri bu listeyi beklenen sonuç
+olarak kullanır.
+
+## 6. Mimari
+
+- Ontoloji (OWL + SHACL) — `ontology/m2c_ontology.ttl`: kavramlar, ilişkiler, kurallar ve kural
+  kimlikleri. Ana Veri kurallarının çoğu SHACL şekli olarak da yazılır.
+- Kural motoru (Python): her agent saf fonksiyonlardan oluşur; aynı girdiye aynı çıktıyı verir.
+- Knowledge graph: vaka → hesap, tesisat, cihaz, okuma, belge; bulgu → kural → kaynak kayıt.
+- Joule benzeri sohbet katmanı: LLM agent araçlarını çağırır; cevaptaki her rakam araç çıktısıyla
+  karşılaştırılır.
+- Hedef platform: SAP BTP (Cloud Foundry, App Router, XSUAA), LLM için SAP AI Core.
+
+## 7. Ontoloji
+
+Namespace `https://fairconsult.example/m2c#` (önek `m2c:`). Sınıflar: `BusinessPartner`, `Premise`,
+`Installation`, `Contract`, `Device`, `Register`, `DeviceInstallation`, `ServiceOrder`, `MeterRead`,
+`BillingDocument`, `ContractAccount`, `OpenItem`, `Payment`, `DunningNotice`, `PaymentPromise`,
+`Dispute`; agent katmanı `Agent`, `BusinessRule`, `Finding`, `Decision`.
+Her kural `m2c:BusinessRule` olarak `m2c:ruleId`, etiket, açıklama ve sahibi agent ile tanımlıdır.
+
+## 8. Riskler
+
+| Risk | Önlem |
+|---|---|
+| SAP'nin standart agent'larıyla çakışma | Okuma, faturalama ve fatura kesmeye girilmez |
+| Kesme kuralları düzenlemeye bağlı | C2 ve C7 her zaman insana gider; kurallar müşteriyle netleşir |
+| M3'te yanlış eşleşme | Yalnız inceleme önerilir; birleştirmeyi insan yapar |
+| Sentetik verinin gerçekçiliği | Yapı S/4HANA Utilities'e göre kurulur |
+| Kapsamın büyümesi | İlk faz dört agent ile sınırlı |
+
+## 9. Açık kararlar
+
+- İlk faz kapsamı: Orkestratör, Ana Veri, Cihaz, Tahsilat (Oktay onayı bekleniyor)
+- Sentetik veri setinin büyüklüğü ve senaryoları
+- Arayüz: ayrı bir web uygulaması mı, yalnız sohbet mi
+
+## 10. Değişiklik günlüğü
+
+| Tarih | Değişiklik |
+|---|---|
+| 2026-12-16 | v0.1: Repo açıldı. Blueprint konsept notundan oluşturuldu; ontoloji iskeleti (O1–O5, M1–M6, D1–D10, C1–C13) ve sentetik veri üreticisinin ilk hali eklendi. |
