@@ -120,7 +120,11 @@ doğrulanır.
 
 Üretici, kuralları tetikleyen kopukları bilerek koyar ve `data/planted_findings.json`'a yazar:
 her kayıt `rule_id` ve kaynak kayıt ID'lerini taşır. Agent testleri bu listeyi beklenen sonuç
-olarak kullanır.
+olarak kullanır: her ekili vaka bulunmalıdır. Temiz müşterilerde de doğal gecikmiş ödemeler olur; bu yüzden C1 gibi
+kurallar ekili vakadan fazlasını bulabilir.
+
+Varsayılan: 200 iş ortağı, tohum 7, veri tarihi 2026-12-08, 12 aylık okuma ve fatura. 28 ekili vaka:
+M1–M6, D1–D10, C1–C2 ve C4–C13. O kuralları orkestrasyon, C3 iş akışı adımı olduğu için veri vakası yoktur.
 
 ## 6. Mimari
 

@@ -1,0 +1,222 @@
+{
+  "snapshot": "2026-12-08",
+  "findings": [
+    {
+      "rule_id": "M1",
+      "note": "Active contract, no installed meter",
+      "records": {
+        "installation": "IN00011",
+        "contract": "CO00011"
+      }
+    },
+    {
+      "rule_id": "M2",
+      "note": "Reads continue after the contract was removed",
+      "records": {
+        "installation": "IN00010",
+        "device": "DV00010"
+      }
+    },
+    {
+      "rule_id": "M3",
+      "note": "Same name, address and tax ID as another partner",
+      "records": {
+        "partner": "BP00038",
+        "duplicate": "BP00201"
+      }
+    },
+    {
+      "rule_id": "M4",
+      "note": "Installation street differs from its premise",
+      "records": {
+        "installation": "IN00013",
+        "premise": "PR00013"
+      }
+    },
+    {
+      "rule_id": "M5",
+      "note": "Rate category does not fit the customer type",
+      "records": {
+        "installation": "IN00016",
+        "partner": "BP00016"
+      }
+    },
+    {
+      "rule_id": "M6",
+      "note": "Contract account without dunning procedure",
+      "records": {
+        "account": "CA00040"
+      }
+    },
+    {
+      "rule_id": "D1",
+      "note": "Exchange order closed, device history unchanged",
+      "records": {
+        "service_order": "SO00001",
+        "installation": "IN00049"
+      }
+    },
+    {
+      "rule_id": "D2",
+      "note": "Serial on the order is not the installed device's serial",
+      "records": {
+        "service_order": "SO00002",
+        "device": "DV00201"
+      }
+    },
+    {
+      "rule_id": "D3",
+      "note": "Order done on 2026-08-12, device history says 2026-08-20",
+      "records": {
+        "service_order": "SO00003",
+        "device": "DV00202"
+      }
+    },
+    {
+      "rule_id": "D4",
+      "note": "Consumption x4 from the month the meter was exchanged",
+      "records": {
+        "installation": "IN00023",
+        "device": "DV00203"
+      }
+    },
+    {
+      "rule_id": "D5",
+      "note": "Removed meter has no final read",
+      "records": {
+        "device": "DV00044",
+        "installation": "IN00044"
+      }
+    },
+    {
+      "rule_id": "D6",
+      "note": "Installed meter has no initial read",
+      "records": {
+        "device": "DV00205",
+        "installation": "IN00003"
+      }
+    },
+    {
+      "rule_id": "D7",
+      "note": "Time-of-use rate, single-register meter",
+      "records": {
+        "installation": "IN00031",
+        "device": "DV00031"
+      }
+    },
+    {
+      "rule_id": "D8",
+      "note": "Calibration certificate expires in 40 days",
+      "records": {
+        "device": "DV00028"
+      }
+    },
+    {
+      "rule_id": "D9",
+      "note": "Exchange planned for 2026-09-30 still open; bills since then estimated",
+      "records": {
+        "service_order": "SO00004",
+        "installation": "IN00002"
+      }
+    },
+    {
+      "rule_id": "D10",
+      "note": "Two exchanges in 2026 at the same installation",
+      "records": {
+        "installation": "IN00001"
+      }
+    },
+    {
+      "rule_id": "C1",
+      "note": "Two bills overdue, dunning level 1",
+      "records": {
+        "account": "CA00048",
+        "items": "OI00575,OI00576,DN00001"
+      }
+    },
+    {
+      "rule_id": "C2",
+      "note": "Protected customer at dunning level 2",
+      "records": {
+        "account": "CA00005",
+        "partner": "BP00005"
+      }
+    },
+    {
+      "rule_id": "C4",
+      "note": "Full payment received, disconnection still open",
+      "records": {
+        "service_order": "SO00005",
+        "payment": "PY02329"
+      }
+    },
+    {
+      "rule_id": "C5",
+      "note": "Overdue but under a valid payment promise",
+      "records": {
+        "account": "CA00025",
+        "promise": "PP00001"
+      }
+    },
+    {
+      "rule_id": "C6",
+      "note": "The only overdue bill is disputed",
+      "records": {
+        "account": "CA00027",
+        "dispute": "DP00001"
+      }
+    },
+    {
+      "rule_id": "C7",
+      "note": "Debt from estimated bills where an exchange is overdue (D9)",
+      "records": {
+        "account": "CA00002",
+        "installation": "IN00002"
+      }
+    },
+    {
+      "rule_id": "C8",
+      "note": "Only $18.40 overdue",
+      "records": {
+        "account": "CA00039"
+      }
+    },
+    {
+      "rule_id": "C9",
+      "note": "Disconnection planned for Saturday 2026-12-12",
+      "records": {
+        "service_order": "SO00006"
+      }
+    },
+    {
+      "rule_id": "C10",
+      "note": "Approved disconnection 12 days past its date",
+      "records": {
+        "service_order": "SO00007"
+      }
+    },
+    {
+      "rule_id": "C11",
+      "note": "Reconnection 3 days past its date",
+      "records": {
+        "service_order": "SO00008"
+      }
+    },
+    {
+      "rule_id": "C12",
+      "note": "Payment with unreadable reference; amount and name fit one account",
+      "records": {
+        "payment": "PY02330",
+        "candidate": "CA00047"
+      }
+    },
+    {
+      "rule_id": "C13",
+      "note": "Closed account holds a $42.75 credit",
+      "records": {
+        "account": "CA00009",
+        "item": "OI02401"
+      }
+    }
+  ]
+}
