@@ -1,0 +1,87 @@
+.app-shell { height: 100%; display: flex; flex-direction: column; }
+.brand-logo { height: 26px; }
+.app-row { flex: 1; min-height: 0; display: flex; }
+.app-nav { flex: none; width: 200px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 4px;
+  background: var(--sapGroup_ContentBackground); border-right: 1px solid var(--sapList_BorderColor); }
+.app-nav-item { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; height: 44px;
+  padding: 0 12px; border-radius: 10px; color: var(--sapTextColor); font-size: 14px; }
+.app-nav-item ui5-icon { width: 1.1rem; height: 1.1rem; color: var(--sapContent_IconColor); }
+.app-nav-item.is-on { background: var(--sapList_SelectionBackgroundColor); font-weight: 700; box-shadow: inset 3px 0 0 var(--sapSelectedColor); }
+.app-nav-item.is-on ui5-icon { color: var(--sapSelectedColor); }
+.app-main { flex: 1; min-width: 0; overflow: auto; background: var(--sapBackgroundColor); }
+.page { box-sizing: border-box; min-height: 100%; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.page-head h1 { margin: 0 0 2px; font-size: 20px; font-weight: 700; color: var(--sapTitleColor); }
+.muted { color: var(--sapContent_LabelColor); }
+.small { font-size: 12.5px; }
+.error { padding: 10px 14px; border-radius: 10px; background: #fdecec; color: #8a1212; font-size: 13px; }
+
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) minmax(320px, 1.6fr); gap: 12px; }
+.kpi { background: var(--sapGroup_ContentBackground); border-radius: 12px; box-shadow: var(--sapContent_Shadow0); padding: 12px 16px; position: relative; overflow: hidden; }
+.kpi-label { font-size: 13px; color: var(--sapContent_LabelColor); }
+.kpi-value { font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--sapTitleColor); }
+.kpi-sub { font-size: 12px; color: var(--sapContent_LabelColor); }
+.kpi.is-red .kpi-value { color: var(--sapNegativeTextColor); }
+.kpi.is-yellow .kpi-value { color: var(--sapCriticalTextColor); }
+.kpi-agents { display: flex; flex-direction: column; gap: 6px; }
+.agent-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.agent-row ui5-icon { width: 16px; height: 16px; color: var(--sapSelectedColor); }
+.agent-name { font-weight: 600; flex: 1; }
+.agent-meta { color: var(--sapContent_LabelColor); font-size: 12px; }
+.agent-row.is-planned { opacity: .55; }
+.agent-row.is-planned ui5-icon { color: var(--sapContent_IconColor); }
+
+.filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.agent-select { width: 200px; }
+
+.card { background: var(--sapGroup_ContentBackground); border-radius: 12px; box-shadow: var(--sapContent_Shadow0); }
+.empty { padding: 24px; color: var(--sapContent_LabelColor); }
+.table-card { overflow: hidden; }
+.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.grid th { text-align: left; font-weight: 600; font-size: 12px; color: var(--sapContent_LabelColor); padding: 10px 12px;
+  border-bottom: 1px solid var(--sapList_BorderColor); background: var(--sapList_HeaderBackground); }
+.grid td { padding: 10px 12px; border-bottom: 1px solid var(--sapList_BorderColor); vertical-align: top; }
+.grid tbody tr { cursor: pointer; }
+.grid tbody tr:hover { background: var(--sapList_Hover_Background); }
+.grid tbody tr.is-selected { background: var(--sapList_SelectionBackgroundColor); box-shadow: inset 3px 0 0 var(--sapSelectedColor); }
+.grid tbody tr:focus-visible { outline: 2px solid var(--sapContent_FocusColor); outline-offset: -2px; }
+.grid td:first-child { white-space: nowrap; }
+.rule-cell { min-width: 190px; }
+.rule-id { display: inline-block; min-width: 28px; margin-right: 6px; font-weight: 700; color: var(--sapSelectedColor); }
+.text-cell { max-width: 520px; line-height: 1.4; }
+.chip { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 10px; background: var(--sapNeutralBackground, #eff1f2);
+  font-size: 12px; font-family: "72Mono", "Consolas", monospace; color: var(--sapTextColor); white-space: nowrap; }
+
+.detail { flex: none; width: 440px; display: flex; flex-direction: column; background: var(--sapGroup_ContentBackground);
+  border-left: 1px solid var(--sapList_BorderColor); box-shadow: var(--sapContent_Shadow1); min-height: 0; }
+.detail-head { display: flex; justify-content: space-between; gap: 8px; padding: 14px 16px 10px; border-bottom: 1px solid var(--sapList_BorderColor); }
+.detail-head h2 { margin: 2px 0 6px; font-size: 18px; color: var(--sapTitleColor); }
+.detail-body { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+.finding-text { margin: 0; font-size: 14px; line-height: 1.45; }
+.section-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--sapContent_LabelColor); }
+.section-title ui5-icon { width: 14px; height: 14px; }
+.why { background: #f4f8fd; border-radius: 10px; padding: 10px 12px; }
+.why p { margin: 6px 0 4px; font-size: 13px; line-height: 1.45; }
+.rec { border: 1px solid var(--sapList_BorderColor); border-radius: 10px; padding: 10px 12px; }
+.rec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.rec-kind { font-weight: 700; font-size: 13.5px; }
+.rec-id { font-family: "72Mono", "Consolas", monospace; font-size: 12.5px; color: var(--sapContent_LabelColor); }
+.rec-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 6px 0 0; }
+.rec-fields div { min-width: 0; }
+.rec-fields dt { font-size: 11.5px; color: var(--sapContent_LabelColor); }
+.rec-fields dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.missing { color: var(--sapNegativeTextColor); font-style: italic; }
+.rec-related { margin-top: 8px; display: flex; flex-wrap: wrap; }
+.chip-link { all: unset; display: inline-flex; flex-direction: column; margin: 0 6px 6px 0; padding: 4px 8px; border-radius: 8px;
+  background: #eef4fb; color: var(--sapLinkColor); font-size: 12px; font-weight: 600; cursor: pointer; }
+.chip-link:hover { background: #dfeafa; }
+.chip-link:focus-visible { outline: 2px solid var(--sapContent_FocusColor); }
+.chip-note { font-weight: 400; color: var(--sapContent_LabelColor); font-size: 11.5px; }
+.reads { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px; }
+.reads th { text-align: left; font-weight: 600; color: var(--sapContent_LabelColor); padding: 3px 4px; border-bottom: 1px solid var(--sapList_BorderColor); }
+.reads td { padding: 3px 4px; border-bottom: 1px solid #f0f2f4; }
+.est { margin-left: 6px; padding: 0 5px; border-radius: 6px; background: #fff3d6; color: #8a5a00; font-size: 11px; }
+.detail-foot { border-top: 1px solid var(--sapList_BorderColor); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.detail-foot ui5-textarea { width: 100%; }
+.foot-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.decided { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; }

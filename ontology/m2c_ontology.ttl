@@ -1,0 +1,495 @@
+@prefix m2c:  <https://fairconsult.example/m2c#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+# FairConsult M2C Agents ontology, v0.1 (2026-12-16).
+# Meter-to-cash concepts (S/4HANA Utilities shaped), agents and business rules.
+# A new rule or data field goes here first, then into code; every rule_id in code must exist as m2c:ruleId.
+
+<https://fairconsult.example/m2c> a owl:Ontology ;
+    owl:versionInfo "0.1" ;
+    rdfs:label "FairConsult M2C Agents ontology"@en .
+
+# ---------- Classes
+
+m2c:BusinessPartner a owl:Class ;
+    rdfs:label "Business partner"@en , "İş ortağı"@tr ;
+    rdfs:comment "A customer: name, address, ID, customer type, protection flag."@en .
+
+m2c:Premise a owl:Class ;
+    rdfs:label "Premise"@en , "Tesis"@tr ;
+    rdfs:comment "The place where service is delivered."@en .
+
+m2c:Installation a owl:Class ;
+    rdfs:label "Installation"@en , "Tesisat"@tr ;
+    rdfs:comment "A billable point of supply at a premise, with a rate category."@en .
+
+m2c:Contract a owl:Class ;
+    rdfs:label "Contract"@en , "Sözleşme"@tr ;
+    rdfs:comment "Links an installation to a business partner and a contract account for a period."@en .
+
+m2c:Device a owl:Class ;
+    rdfs:label "Device"@en , "Cihaz"@tr ;
+    rdfs:comment "A meter with serial number, register structure and certificate expiry."@en .
+
+m2c:Register a owl:Class ;
+    rdfs:label "Register"@en , "Numaratör"@tr ;
+    rdfs:comment "A measuring register of a device."@en .
+
+m2c:DeviceInstallation a owl:Class ;
+    rdfs:label "Device installation"@en , "Cihaz kurulumu"@tr ;
+    rdfs:comment "One period of a device at an installation (device history)."@en .
+
+m2c:ServiceOrder a owl:Class ;
+    rdfs:label "Service order"@en , "Servis emri"@tr ;
+    rdfs:comment "Meter exchange, disconnection or reconnection request."@en .
+
+m2c:MeterRead a owl:Class ;
+    rdfs:label "Meter read"@en , "Sayaç okuma"@tr ;
+    rdfs:comment "A reading of a device at a date; can be estimated."@en .
+
+m2c:BillingDocument a owl:Class ;
+    rdfs:label "Billing document"@en , "Faturalama belgesi"@tr ;
+    rdfs:comment "Billing result for a period; billed or outsorted, estimated or not."@en .
+
+m2c:ContractAccount a owl:Class ;
+    rdfs:label "Contract account"@en , "Cari hesap"@tr ;
+    rdfs:comment "Account for open items, payments and dunning."@en .
+
+m2c:OpenItem a owl:Class ;
+    rdfs:label "Open item"@en , "Açık kalem"@tr ;
+    rdfs:comment "A receivable or credit on a contract account."@en .
+
+m2c:Payment a owl:Class ;
+    rdfs:label "Payment"@en , "Ödeme"@tr ;
+    rdfs:comment "An incoming payment; matched to an account or unmatched."@en .
+
+m2c:DunningNotice a owl:Class ;
+    rdfs:label "Dunning notice"@en , "İhtar"@tr ;
+    rdfs:comment "A dunning step on a contract account."@en .
+
+m2c:PaymentPromise a owl:Class ;
+    rdfs:label "Payment promise"@en , "Ödeme sözü"@tr ;
+    rdfs:comment "A payment plan or promise to pay."@en .
+
+m2c:Dispute a owl:Class ;
+    rdfs:label "Dispute"@en , "İtiraz"@tr ;
+    rdfs:comment "A customer dispute on a bill."@en .
+
+m2c:Agent a owl:Class ;
+    rdfs:label "Agent"@en , "Agent"@tr ;
+    rdfs:comment "A rule-based agent of the system."@en .
+
+m2c:BusinessRule a owl:Class ;
+    rdfs:label "Business rule"@en , "İş kuralı"@tr ;
+    rdfs:comment "A rule an agent applies; code uses its ruleId."@en .
+
+m2c:Finding a owl:Class ;
+    rdfs:label "Finding"@en , "Bulgu"@tr ;
+    rdfs:comment "Result of a rule on a case, with status and evidence."@en .
+
+m2c:Decision a owl:Class ;
+    rdfs:label "Decision"@en , "Karar"@tr ;
+    rdfs:comment "A person's decision on a recommendation."@en .
+
+# ---------- Object properties
+
+m2c:atPremise a owl:ObjectProperty ;
+    rdfs:label "bulunduğu tesis"@tr ;
+    rdfs:domain m2c:Installation ;
+    rdfs:range m2c:Premise .
+
+m2c:forInstallation a owl:ObjectProperty ;
+    rdfs:label "tesisat"@tr ;
+    rdfs:domain m2c:Contract ;
+    rdfs:range m2c:Installation .
+
+m2c:withPartner a owl:ObjectProperty ;
+    rdfs:label "iş ortağı"@tr ;
+    rdfs:domain m2c:Contract ;
+    rdfs:range m2c:BusinessPartner .
+
+m2c:onAccount a owl:ObjectProperty ;
+    rdfs:label "cari hesap"@tr ;
+    rdfs:domain m2c:Contract ;
+    rdfs:range m2c:ContractAccount .
+
+m2c:ofDevice a owl:ObjectProperty ;
+    rdfs:label "cihaz"@tr ;
+    rdfs:domain m2c:DeviceInstallation ;
+    rdfs:range m2c:Device .
+
+m2c:atInstallation a owl:ObjectProperty ;
+    rdfs:label "tesisat"@tr ;
+    rdfs:domain m2c:DeviceInstallation ;
+    rdfs:range m2c:Installation .
+
+m2c:hasRegister a owl:ObjectProperty ;
+    rdfs:label "numaratör"@tr ;
+    rdfs:domain m2c:Device ;
+    rdfs:range m2c:Register .
+
+m2c:readsDevice a owl:ObjectProperty ;
+    rdfs:label "okunan cihaz"@tr ;
+    rdfs:domain m2c:MeterRead ;
+    rdfs:range m2c:Device .
+
+m2c:orderFor a owl:ObjectProperty ;
+    rdfs:label "emrin tesisatı"@tr ;
+    rdfs:domain m2c:ServiceOrder ;
+    rdfs:range m2c:Installation .
+
+m2c:billsInstallation a owl:ObjectProperty ;
+    rdfs:label "faturalanan tesisat"@tr ;
+    rdfs:domain m2c:BillingDocument ;
+    rdfs:range m2c:Installation .
+
+m2c:itemOf a owl:ObjectProperty ;
+    rdfs:label "kalemin hesabı"@tr ;
+    rdfs:domain m2c:OpenItem ;
+    rdfs:range m2c:ContractAccount .
+
+m2c:paysAccount a owl:ObjectProperty ;
+    rdfs:label "ödenen hesap"@tr ;
+    rdfs:domain m2c:Payment ;
+    rdfs:range m2c:ContractAccount .
+
+m2c:noticeOn a owl:ObjectProperty ;
+    rdfs:label "ihtar hesabı"@tr ;
+    rdfs:domain m2c:DunningNotice ;
+    rdfs:range m2c:ContractAccount .
+
+m2c:promiseOn a owl:ObjectProperty ;
+    rdfs:label "söz hesabı"@tr ;
+    rdfs:domain m2c:PaymentPromise ;
+    rdfs:range m2c:ContractAccount .
+
+m2c:disputes a owl:ObjectProperty ;
+    rdfs:label "itiraz edilen belge"@tr ;
+    rdfs:domain m2c:Dispute ;
+    rdfs:range m2c:BillingDocument .
+
+m2c:appliesRule a owl:ObjectProperty ;
+    rdfs:label "uygulanan kural"@tr ;
+    rdfs:domain m2c:Finding ;
+    rdfs:range m2c:BusinessRule .
+
+m2c:producedBy a owl:ObjectProperty ;
+    rdfs:label "üreten agent"@tr ;
+    rdfs:domain m2c:Finding ;
+    rdfs:range m2c:Agent .
+
+m2c:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "kanıt kayıt"@tr ;
+    rdfs:domain m2c:Finding .
+
+m2c:decides a owl:ObjectProperty ;
+    rdfs:label "karar verilen bulgu"@tr ;
+    rdfs:domain m2c:Decision ;
+    rdfs:range m2c:Finding .
+
+m2c:ownedBy a owl:ObjectProperty ;
+    rdfs:label "sahibi agent"@tr ;
+    rdfs:domain m2c:BusinessRule ;
+    rdfs:range m2c:Agent .
+
+# ---------- Data properties
+
+m2c:agentCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:ruleId a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:threshold a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal .
+
+m2c:serialNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:customerType a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:isProtected a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean .
+
+m2c:rateCategory a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:isEstimated a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean .
+
+m2c:validFrom a owl:DatatypeProperty ;
+    rdfs:range xsd:date .
+
+m2c:validTo a owl:DatatypeProperty ;
+    rdfs:range xsd:date .
+
+m2c:certificateExpiry a owl:DatatypeProperty ;
+    rdfs:range xsd:date .
+
+m2c:dunningProcedure a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:paymentTerms a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+m2c:status a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+# ---------- Agents
+
+m2c:AgentO a m2c:Agent ;
+    rdfs:label "Orchestrator"@en ;
+    m2c:agentCode "O" .
+
+m2c:AgentM a m2c:Agent ;
+    rdfs:label "MasterData"@en ;
+    m2c:agentCode "M" .
+
+m2c:AgentD a m2c:Agent ;
+    rdfs:label "Device"@en ;
+    m2c:agentCode "D" .
+
+m2c:AgentC a m2c:Agent ;
+    rdfs:label "Collections"@en ;
+    m2c:agentCode "C" .
+
+# ---------- Business rules
+
+m2c:RuleO1 a m2c:BusinessRule ;
+    m2c:ruleId "O1" ;
+    rdfs:label "Root cause search"@en , "Kök arama"@tr ;
+    rdfs:comment "When a step has an exception, look back along the chain: collections, invoicing, billing, meter reading, device, master data."@en ;
+    m2c:ownedBy m2c:AgentO .
+
+m2c:RuleO2 a m2c:BusinessRule ;
+    m2c:ruleId "O2" ;
+    rdfs:label "Blocking finding"@en , "Engelleyici bulgu"@tr ;
+    rdfs:comment "An open finding in an earlier step stops the recommendation of a later step until the root is fixed."@en ;
+    m2c:ownedBy m2c:AgentO .
+
+m2c:RuleO3 a m2c:BusinessRule ;
+    m2c:ruleId "O3" ;
+    rdfs:label "Data missing"@en , "Veri eksik"@tr ;
+    rdfs:comment "No data for a step, or fewer than 3 historical records: grey 'data missing', no estimate."@en ;
+    m2c:ownedBy m2c:AgentO ;
+    m2c:threshold 3 .
+
+m2c:RuleO4 a m2c:BusinessRule ;
+    m2c:ruleId "O4" ;
+    rdfs:label "Status merge"@en , "Durum birleştirme"@tr ;
+    rdfs:comment "The status of a case is its most severe finding."@en ;
+    m2c:ownedBy m2c:AgentO .
+
+m2c:RuleO5 a m2c:BusinessRule ;
+    m2c:ruleId "O5" ;
+    rdfs:label "Human decides"@en , "İnsan kararı"@tr ;
+    rdfs:comment "Every recommendation is approved, edited or rejected by a person; the decision is logged and nothing is written to SAP."@en ;
+    m2c:ownedBy m2c:AgentO .
+
+m2c:RuleM1 a m2c:BusinessRule ;
+    m2c:ruleId "M1" ;
+    rdfs:label "Installation without device"@en , "Cihazsız tesisat"@tr ;
+    rdfs:comment "An installation with an active contract has no installed meter."@en ;
+    m2c:ownedBy m2c:AgentM .
+
+m2c:RuleM2 a m2c:BusinessRule ;
+    m2c:ruleId "M2" ;
+    rdfs:label "Consumption without contract"@en , "Sözleşmesiz tüketim"@tr ;
+    rdfs:comment "An installation without a contract has meter reads or consumption."@en ;
+    m2c:ownedBy m2c:AgentM .
+
+m2c:RuleM3 a m2c:BusinessRule ;
+    m2c:ruleId "M3" ;
+    rdfs:label "Duplicate business partner"@en , "Mükerrer iş ortağı"@tr ;
+    rdfs:comment "Two business partners with very similar name, address and ID; suggest a merge review, a person merges."@en ;
+    m2c:ownedBy m2c:AgentM ;
+    m2c:threshold 0.9 .
+
+m2c:RuleM4 a m2c:BusinessRule ;
+    m2c:ruleId "M4" ;
+    rdfs:label "Address mismatch"@en , "Adres uyumsuzluğu"@tr ;
+    rdfs:comment "The installation address differs from the address of its premise."@en ;
+    m2c:ownedBy m2c:AgentM .
+
+m2c:RuleM5 a m2c:BusinessRule ;
+    m2c:ruleId "M5" ;
+    rdfs:label "Rate category mismatch"@en , "Tarife sınıfı"@tr ;
+    rdfs:comment "The rate category of the installation does not fit the customer type of the partner."@en ;
+    m2c:ownedBy m2c:AgentM .
+
+m2c:RuleM6 a m2c:BusinessRule ;
+    m2c:ruleId "M6" ;
+    rdfs:label "Missing account settings"@en , "Eksik hesap ayarı"@tr ;
+    rdfs:comment "The contract account has no dunning procedure or no payment terms."@en ;
+    m2c:ownedBy m2c:AgentM .
+
+m2c:RuleD1 a m2c:BusinessRule ;
+    m2c:ruleId "D1" ;
+    rdfs:label "Unprocessed exchange"@en , "İşlenmemiş değişim"@tr ;
+    rdfs:comment "A meter exchange service order is closed but the device history shows no exchange."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD2 a m2c:BusinessRule ;
+    m2c:ruleId "D2" ;
+    rdfs:label "Serial number mismatch"@en , "Seri numarası"@tr ;
+    rdfs:comment "The serial number on the service order differs from the device record."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD3 a m2c:BusinessRule ;
+    m2c:ruleId "D3" ;
+    rdfs:label "Date mismatch"@en , "Tarih"@tr ;
+    rdfs:comment "The exchange date on the service order and in the device history differ by more than 1 day."@en ;
+    m2c:ownedBy m2c:AgentD ;
+    m2c:threshold 1 .
+
+m2c:RuleD4 a m2c:BusinessRule ;
+    m2c:ruleId "D4" ;
+    rdfs:label "Explained jump"@en , "Açıklanan sıçrama"@tr ;
+    rdfs:comment "A jump in consumption coincides with a device exchange in the same period."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD5 a m2c:BusinessRule ;
+    m2c:ruleId "D5" ;
+    rdfs:label "Missing final read"@en , "Son okuma eksik"@tr ;
+    rdfs:comment "The removed meter has no final read."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD6 a m2c:BusinessRule ;
+    m2c:ruleId "D6" ;
+    rdfs:label "Missing initial read"@en , "İlk okuma eksik"@tr ;
+    rdfs:comment "The installed meter has no initial read."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD7 a m2c:BusinessRule ;
+    m2c:ruleId "D7" ;
+    rdfs:label "Register mismatch"@en , "Numaratör uyumu"@tr ;
+    rdfs:comment "The register structure of the installed meter does not fit the rate category of the installation."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD8 a m2c:BusinessRule ;
+    m2c:ruleId "D8" ;
+    rdfs:label "Certificate expiry"@en , "Sertifika süresi"@tr ;
+    rdfs:comment "The calibration certificate expires within 90 days or has expired."@en ;
+    m2c:ownedBy m2c:AgentD ;
+    m2c:threshold 90 .
+
+m2c:RuleD9 a m2c:BusinessRule ;
+    m2c:ruleId "D9" ;
+    rdfs:label "Overdue exchange"@en , "Geciken değişim"@tr ;
+    rdfs:comment "An open exchange order is past its planned date and the installation is billed on estimated reads."@en ;
+    m2c:ownedBy m2c:AgentD .
+
+m2c:RuleD10 a m2c:BusinessRule ;
+    m2c:ruleId "D10" ;
+    rdfs:label "Repeated exchange"@en , "Tekrarlayan değişim"@tr ;
+    rdfs:comment "Two or more exchanges at the same installation within 12 months."@en ;
+    m2c:ownedBy m2c:AgentD ;
+    m2c:threshold 2 .
+
+m2c:RuleC1 a m2c:BusinessRule ;
+    m2c:ruleId "C1" ;
+    rdfs:label "Next dunning step"@en , "Sonraki adım"@tr ;
+    rdfs:comment "Overdue balance and current dunning level give the next step: payment plan, notice or disconnection."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC2 a m2c:BusinessRule ;
+    m2c:ruleId "C2" ;
+    rdfs:label "Protected customer"@en , "Korunan müşteri"@tr ;
+    rdfs:comment "The account carries a flag that restricts disconnection; no disconnection is proposed, a person decides."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC3 a m2c:BusinessRule ;
+    m2c:ruleId "C3" ;
+    rdfs:label "Disconnection request"@en , "Kesme talebi"@tr ;
+    rdfs:comment "An approved disconnection proposal becomes a draft disconnection service order."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC4 a m2c:BusinessRule ;
+    m2c:ruleId "C4" ;
+    rdfs:label "Payment received"@en , "Ödeme geldi"@tr ;
+    rdfs:comment "A payment arrives while a disconnection request is open; propose cancel or reconnection."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC5 a m2c:BusinessRule ;
+    m2c:ruleId "C5" ;
+    rdfs:label "Payment promise"@en , "Ödeme sözü"@tr ;
+    rdfs:comment "A valid payment plan or promise exists; no notice or disconnection is proposed."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC6 a m2c:BusinessRule ;
+    m2c:ruleId "C6" ;
+    rdfs:label "Open dispute"@en , "Açık itiraz"@tr ;
+    rdfs:comment "A disputed amount is excluded from collection steps."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC7 a m2c:BusinessRule ;
+    m2c:ruleId "C7" ;
+    rdfs:label "Doubtful debt"@en , "Şüpheli borç"@tr ;
+    rdfs:comment "The debt comes from a bill on estimated reads and the installation has an open device or master data finding; no disconnection, fix the bill first."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC8 a m2c:BusinessRule ;
+    m2c:ruleId "C8" ;
+    rdfs:label "Minimum amount"@en , "Asgari tutar"@tr ;
+    rdfs:comment "The overdue amount is below the threshold; reminder only."@en ;
+    m2c:ownedBy m2c:AgentC ;
+    m2c:threshold 50 .
+
+m2c:RuleC9 a m2c:BusinessRule ;
+    m2c:ruleId "C9" ;
+    rdfs:label "Disconnection day"@en , "Kesme günü"@tr ;
+    rdfs:comment "The planned disconnection day is a weekend, the day before a holiday or under a heat restriction; propose the next allowed day."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC10 a m2c:BusinessRule ;
+    m2c:ruleId "C10" ;
+    rdfs:label "Disconnection overdue"@en , "Kesme süresi"@tr ;
+    rdfs:comment "An approved disconnection request was not executed within the limit (working days)."@en ;
+    m2c:ownedBy m2c:AgentC ;
+    m2c:threshold 5 .
+
+m2c:RuleC11 a m2c:BusinessRule ;
+    m2c:ruleId "C11" ;
+    rdfs:label "Reconnection overdue"@en , "Yeniden bağlama süresi"@tr ;
+    rdfs:comment "After payment, reconnection was not done within the limit (hours)."@en ;
+    m2c:ownedBy m2c:AgentC ;
+    m2c:threshold 24 .
+
+m2c:RuleC12 a m2c:BusinessRule ;
+    m2c:ruleId "C12" ;
+    rdfs:label "Unmatched payment"@en , "Eşleşmeyen ödeme"@tr ;
+    rdfs:comment "An incoming payment matches no contract account; propose candidate accounts with a confidence score."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+m2c:RuleC13 a m2c:BusinessRule ;
+    m2c:ruleId "C13" ;
+    rdfs:label "Credit balance"@en , "Alacak bakiyesi"@tr ;
+    rdfs:comment "A closed account has a credit balance; propose refund, offset or write-off."@en ;
+    m2c:ownedBy m2c:AgentC .
+
+# ---------- SHACL shapes (master data rules that SHACL can state directly)
+
+m2c:ContractShape a sh:NodeShape ;
+    sh:targetClass m2c:Contract ;
+    sh:property [ sh:path m2c:forInstallation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path m2c:withPartner ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path m2c:onAccount ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+m2c:ContractAccountShape a sh:NodeShape ;
+    sh:targetClass m2c:ContractAccount ;
+    rdfs:comment "M6: a contract account needs a dunning procedure and payment terms."@en ;
+    sh:property [ sh:path m2c:dunningProcedure ; sh:minCount 1 ; sh:message "M6 missing dunning procedure" ] ;
+    sh:property [ sh:path m2c:paymentTerms ; sh:minCount 1 ; sh:message "M6 missing payment terms" ] .
+
+m2c:DeviceShape a sh:NodeShape ;
+    sh:targetClass m2c:Device ;
+    sh:property [ sh:path m2c:serialNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+m2c:MeterReadShape a sh:NodeShape ;
+    sh:targetClass m2c:MeterRead ;
+    sh:property [ sh:path m2c:readsDevice ; sh:minCount 1 ; sh:maxCount 1 ] .

@@ -1,0 +1,21 @@
+[project]
+name = "fairconsult-m2c-agents"
+version = "0.1.0"
+description = "Agentic AI for the utilities meter-to-cash process (POC, synthetic data)"
+requires-python = ">=3.11"
+dependencies = [
+    "rdflib>=7.0",
+    "pyshacl>=0.26",
+    "fastapi>=0.168.1",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
