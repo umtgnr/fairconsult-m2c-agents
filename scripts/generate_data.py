@@ -341,6 +341,7 @@ class Builder:
         d.rows["contract_account"] = [(a, bp, dp, pt, 1 if a == c["ca"] else cl) for (a, bp, dp, pt, cl) in d.rows["contract_account"]]
         d.rows["contract"] = [(k, i, b, a, f, iso(date(2026, 10, 31)) if k == c["contract"] else t)
                               for (k, i, b, a, f, t) in d.rows["contract"]]
+        d.rows["meter_read"] = [m for m in d.rows["meter_read"] if not (m[2] == c["inst"] and m[3] > "2026-10-31")]
         credit = self.next_id("OI")
         d.add("open_item", credit, c["ca"], None, -42.75, iso(date(2026, 11, 14)), -42.75)
         d.plant("C13", "Closed account holds a $42.75 credit", account=c["ca"], item=credit)

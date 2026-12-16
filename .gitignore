@@ -7,3 +7,4 @@ data/runtime.db
 .claude/settings.local.json
 ~$*.docx
 ~$*.xlsx
+data/findings.json

@@ -61,6 +61,11 @@ parametredir.
 | M5 Tarife sınıfı | Tesisatın tarife sınıfı müşteri tipine uymuyor | Bulgu: yanlış tarife |
 | M6 Eksik hesap ayarı | Cari hesapta ihtar prosedürü ya da ödeme koşulu boş | Bulgu: tahsilat adımları çalışmaz |
 
+Durumlar: M1 ve M2 kırmızıdır (fatura kesilmeyen tüketim, doğrudan gelir kaybı); M3–M6 sarıdır
+(düzeltilmesi gereken veri). M3 yalnız aynı adres ve aynı kimlik numarasına sahip iş ortaklarını
+karşılaştırır; isim benzerliği eşiği 0,9'dur. M5'te konut müşterisi `R-`, ticari müşteri `C-`
+ile başlayan tarife sınıfında olmalıdır. Kod: `m2c/agents/master_data.py`.
+
 ### 4.3 Cihaz Agent'ı (D)
 
 | Kural | Ne zaman çalışır | Sonuç |
@@ -131,6 +136,8 @@ M1–M6, D1–D10, C1–C2 ve C4–C13. O kuralları orkestrasyon, C3 iş akış
 - Ontoloji (OWL + SHACL) — `ontology/m2c_ontology.ttl`: kavramlar, ilişkiler, kurallar ve kural
   kimlikleri. Ana Veri kurallarının çoğu SHACL şekli olarak da yazılır.
 - Kural motoru (Python): her agent saf fonksiyonlardan oluşur; aynı girdiye aynı çıktıyı verir.
+  Bulgu yapısı `m2c/findings.py`; ajanlar `m2c/agents/`; `scripts/run_agents.py` bütün ajanları
+  çalıştırıp bulguları okunur bir rapor ve `data/findings.json` olarak verir. Arayüz henüz yok (§9).
 - Knowledge graph: vaka → hesap, tesisat, cihaz, okuma, belge; bulgu → kural → kaynak kayıt.
 - Joule benzeri sohbet katmanı: LLM agent araçlarını çağırır; cevaptaki her rakam araç çıktısıyla
   karşılaştırılır.
@@ -165,3 +172,4 @@ Her kural `m2c:BusinessRule` olarak `m2c:ruleId`, etiket, açıklama ve sahibi a
 | Tarih | Değişiklik |
 |---|---|
 | 2026-12-16 | v0.1: Repo açıldı. Blueprint konsept notundan oluşturuldu; ontoloji iskeleti (O1–O5, M1–M6, D1–D10, C1–C13) ve sentetik veri üreticisinin ilk hali eklendi. |
+| 2026-12-16 | Ana Veri Agent'ı (M1–M6) ve bulgu raporu eklendi; ekili 6 ana veri vakasının hepsini kaynak kayıtlarıyla buluyor. Üreticide C13 vakasının sözleşme bitişinden sonraki okumaları kaldırıldı (M2'yi yanlışlıkla tetikliyordu). |
