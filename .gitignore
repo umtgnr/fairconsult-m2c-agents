@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/runtime.db
+.idea/
+.claude/settings.local.json
+~$*.docx
+~$*.xlsx
