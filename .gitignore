@@ -8,3 +8,5 @@ data/runtime.db
 ~$*.docx
 ~$*.xlsx
 data/findings.json
+node_modules/
+web/dist/

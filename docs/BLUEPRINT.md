@@ -137,7 +137,16 @@ M1–M6, D1–D10, C1–C2 ve C4–C13. O kuralları orkestrasyon, C3 iş akış
   kimlikleri. Ana Veri kurallarının çoğu SHACL şekli olarak da yazılır.
 - Kural motoru (Python): her agent saf fonksiyonlardan oluşur; aynı girdiye aynı çıktıyı verir.
   Bulgu yapısı `m2c/findings.py`; ajanlar `m2c/agents/`; `scripts/run_agents.py` bütün ajanları
-  çalıştırıp bulguları okunur bir rapor ve `data/findings.json` olarak verir. Arayüz henüz yok (§9).
+  çalıştırıp bulguları okunur bir rapor ve `data/findings.json` olarak verir.
+- API (FastAPI, `m2c/api.py`, port 8010): `/api/summary`, `/api/findings`, `/api/rules` (ontolojiden),
+  `/api/records/{tür}/{id}` (kayıt ve bağlı kayıtlar), `/api/decisions` (karar kaydı, `data/runtime.db`).
+- Ekran (`web/`, React + UI5 Web Components / Fiori, port 5190): Findings sayfası. Üstte özet kutucuklar
+  (kritik, inceleme, karar verilen, agent'lar), durum ve agent filtresi, bulgu tablosu. Bir bulguya
+  tıklanınca sağda ayrıntı paneli açılır: kuralın ontolojideki açıklaması, kuralın karşılaştırdığı
+  değerler, kaynak kayıtlar (bağlı kayıtlara tıklanarak açılır, son okumalar), not ve Onayla / Reddet.
+  Karar yalnız POC'nin kaydına yazılır; Geri al ile kaldırılır. Ekran dili İngilizce (müşteri demosu).
+- `Demo-Baslat.bat` her şeyi kurar ve açar. Portlar Asset Ops demosundan (8000/5180) farklıdır, ikisi
+  aynı anda çalışabilir.
 - Knowledge graph: vaka → hesap, tesisat, cihaz, okuma, belge; bulgu → kural → kaynak kayıt.
 - Joule benzeri sohbet katmanı: LLM agent araçlarını çağırır; cevaptaki her rakam araç çıktısıyla
   karşılaştırılır.
@@ -165,7 +174,6 @@ Her kural `m2c:BusinessRule` olarak `m2c:ruleId`, etiket, açıklama ve sahibi a
 
 - İlk faz kapsamı: Orkestratör, Ana Veri, Cihaz, Tahsilat (Oktay onayı bekleniyor)
 - Sentetik veri setinin büyüklüğü ve senaryoları
-- Arayüz: ayrı bir web uygulaması mı, yalnız sohbet mi
 
 ## 10. Değişiklik günlüğü
 
@@ -173,3 +181,4 @@ Her kural `m2c:BusinessRule` olarak `m2c:ruleId`, etiket, açıklama ve sahibi a
 |---|---|
 | 2026-12-16 | v0.1: Repo açıldı. Blueprint konsept notundan oluşturuldu; ontoloji iskeleti (O1–O5, M1–M6, D1–D10, C1–C13) ve sentetik veri üreticisinin ilk hali eklendi. |
 | 2026-12-16 | Ana Veri Agent'ı (M1–M6) ve bulgu raporu eklendi; ekili 6 ana veri vakasının hepsini kaynak kayıtlarıyla buluyor. Üreticide C13 vakasının sözleşme bitişinden sonraki okumaları kaldırıldı (M2'yi yanlışlıkla tetikliyordu). |
+| 2026-12-16 | Karar (Umut): kendi web ekranımız. Findings ekranı, API ve `Demo-Baslat.bat` eklendi; karar kaydı `data/runtime.db`'de. |
